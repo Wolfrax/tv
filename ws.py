@@ -15,11 +15,12 @@ import warnings
 from logging.handlers import RotatingFileHandler
 import sys
 import sdnotify
-from logging.handlers import HTTPHandler
 import os
 import shutil
 import signal
 import time
+
+from ha_log import HomeAssistantHandler
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
@@ -228,8 +229,8 @@ if __name__ == "__main__":
     handler.setLevel(logging.DEBUG)
     logger.addHandler(handler)
 
-    http_handler = HTTPHandler('www.viltstigen.se', '/logger/log', method='POST', secure=True)
-    logger.addHandler(http_handler)
+    # Warnings and errors also go to Home Assistant
+    logger.addHandler(HomeAssistantHandler("Weather station {}".format(stn_name)))
 
     logger.info("Start v2.1 - {}".format(stn_name))
 
